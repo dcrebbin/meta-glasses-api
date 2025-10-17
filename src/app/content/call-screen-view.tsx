@@ -18,16 +18,9 @@ async function createScreenshot(): Promise<string | null> {
   ) as HTMLVideoElement | null;
   if (!video) return null;
 
-  // Non-standard APIs are still the most concise way to capture a single frame.
-  // We fall back gracefully if the browser does not support them.
-  // @ts-expect-error – captureStream is not (yet) typed in lib.dom.d.ts
-  const track = video.captureStream?.().getVideoTracks?.()[0] as
-    | MediaStreamTrack
-    | undefined;
-  if (!track) return null;
-
   // @ts-expect-error – ImageCapture is not (yet) typed in lib.dom.d.ts
   const imageCapture = new ImageCapture(track);
+  // @ts-expect-error grabFrame missing in TS typings
   const bitmap = await imageCapture.grabFrame();
 
   const canvas = document.createElement("canvas");
